@@ -5,6 +5,7 @@ import "./globals.css";
 const fraunces = Fraunces({
   subsets: ["latin"],
   style: ["normal", "italic"],
+  axes: ["SOFT", "WONK", "opsz"],
   variable: "--font-fraunces",
   display: "swap",
 });
@@ -17,7 +18,7 @@ const instrument = Instrument_Sans({
 
 const TITLE = "Merry Christmas — from Akshansh Gusain";
 const DESCRIPTION =
-  "A warm, bright and joyful season, with love from Akshansh Gusain. A geometric mid-century Christmas card.";
+  "Wishing you warmth, wonder and a very bright New Year. With love, Akshansh Gusain.";
 
 export const metadata: Metadata = {
   metadataBase: process.env.APP_BASE_URL
@@ -42,7 +43,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FAF3E7",
+  themeColor: "#12463A",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
