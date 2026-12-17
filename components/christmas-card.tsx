@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   motion,
@@ -10,10 +11,10 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { BLOCKS, type BlockSpec } from "@/lib/blocks";
-import { SCENES, type SceneId } from "./scenes";
 import { HeroPanel } from "./hero-panel";
 import { Snowfall } from "./snowfall";
 import { SparkleLayer, makeSpark, type Spark } from "./sparkles";
+import { ArtOverlay } from "./art-overlays";
 
 type BlockProps = {
   spec: BlockSpec;
@@ -24,20 +25,24 @@ type BlockProps = {
 };
 
 function MosaicBlock({ spec, burst, parallaxX, parallaxY, onReact }: BlockProps) {
-  const x = useTransform(parallaxX, (v: number) => v * spec.depth * 7);
-  const y = useTransform(parallaxY, (v: number) => v * spec.depth * 7);
-  const Scene = spec.id === "hero" ? null : SCENES[spec.id as SceneId];
+  const x = useTransform(parallaxX, (v: number) => v * spec.depth * 6);
+  const y = useTransform(parallaxY, (v: number) => v * spec.depth * 6);
+  const isHero = spec.id === "hero";
 
   return (
     <motion.div
       className={`blk b-${spec.id}`}
       data-dir={spec.dir}
-      role={Scene ? "img" : undefined}
-      aria-label={Scene ? spec.label : undefined}
-      style={{
-        background: spec.bg,
-        ...({ "--rd": `${spec.delay}ms` } as React.CSSProperties),
-      }}
+      role={isHero ? undefined : "img"}
+      aria-label={isHero ? undefined : spec.label}
+      style={
+        {
+          background: spec.bg,
+          "--rd": `${spec.delay}ms`,
+          "--kbd": `${spec.kbDelay}s`,
+          "--kbs": `${spec.kbSpeed}s`,
+        } as React.CSSProperties
+      }
       onPointerDown={(event) =>
         onReact(spec.id, event.clientX, event.clientY, true)
       }
@@ -47,12 +52,29 @@ function MosaicBlock({ spec, burst, parallaxX, parallaxY, onReact }: BlockProps)
         }
       }}
     >
-      <motion.div
-        className="blk-inner"
-        style={{ x, y, scale: 1.03 }}
-      >
-        {Scene ? <Scene burst={burst} /> : <HeroPanel />}
-      </motion.div>
+      {isHero ? (
+        <HeroPanel />
+      ) : (
+        <motion.div className="blk-inner" style={{ x, y }}>
+          <div className="lift">
+            <div className="art-wrap">
+              {spec.art ? (
+                <Image
+                  src={spec.art}
+                  alt=""
+                  fill
+                  sizes="(max-width: 767px) 34vw, 24vw"
+                  className="art"
+                  priority={spec.delay < 700}
+                  draggable={false}
+                  style={spec.focus ? { objectPosition: spec.focus } : undefined}
+                />
+              ) : null}
+            </div>
+            <ArtOverlay id={spec.id} burst={burst} />
+          </div>
+        </motion.div>
+      )}
     </motion.div>
   );
 }
