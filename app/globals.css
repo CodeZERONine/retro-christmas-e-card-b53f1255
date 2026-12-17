@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-google-sans), "Google Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-google-sans), "Google Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-google-sans), "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-josefin), "Josefin Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
+  --font-heading: var(--font-abril), "Abril Fatface", Georgia, serif;
   --color-mayson-bg: var(--mayson-bg);
   --color-mayson-fg: var(--mayson-fg);
   --color-mayson-muted: var(--mayson-muted);
@@ -160,4 +160,158 @@
   border: 0.5px solid;
   border-image-source: var(--border-glow);
   border-image-slice: 1;
+}
+
+/* ---------------------------------------------------------------
+   Retro Christmas e-card theme
+   --------------------------------------------------------------- */
+
+@theme {
+  --color-retro-cream: #fbeee0;
+  --color-retro-paper: #fff8ef;
+  --color-retro-pink: #ff9fcb;
+  --color-retro-tomato: #ff5a36;
+  --color-retro-green: #00a651;
+  --color-retro-ink: #2e1a12;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-retro-cream);
+    color: var(--color-retro-ink);
+  }
+}
+
+@keyframes rc-twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.74) rotate(20deg);
+    opacity: 0.7;
+  }
+}
+
+@keyframes rc-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rc-swing {
+  0%,
+  100% {
+    transform: rotate(-9deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes rc-wiggle {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes rc-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8%);
+  }
+}
+
+@keyframes rc-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes rc-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-24%);
+  }
+  70% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes rc-pop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.18);
+  }
+}
+
+.rc-twinkle {
+  animation: rc-twinkle 2.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.rc-spin {
+  animation: rc-spin 11s linear infinite;
+  transform-origin: center;
+}
+
+.rc-swing {
+  animation: rc-swing 3.2s ease-in-out infinite;
+  transform-origin: 50% 0%;
+}
+
+.rc-wiggle {
+  animation: rc-wiggle 2.6s ease-in-out infinite;
+  transform-origin: 50% 80%;
+}
+
+.rc-bob {
+  animation: rc-bob 2.8s ease-in-out infinite;
+}
+
+.rc-pulse {
+  animation: rc-pulse 3.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.rc-bounce {
+  animation: rc-bounce 1.9s ease-in-out infinite;
+}
+
+.rc-pop {
+  animation: rc-pop 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-twinkle,
+  .rc-spin,
+  .rc-swing,
+  .rc-wiggle,
+  .rc-bob,
+  .rc-pulse,
+  .rc-bounce,
+  .rc-pop {
+    animation: none !important;
+  }
 }
