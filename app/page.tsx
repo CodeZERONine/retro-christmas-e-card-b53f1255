@@ -1,5 +1,5 @@
-import { ChristmasCard } from "@/components/christmas-card";
+import { CardScene } from "@/components/card-scene";
 
 export default function Page() {
-  return <ChristmasCard />;
+  return <CardScene />;
 }
