@@ -292,7 +292,7 @@ export default function OpengraphImage() {
               display: "flex",
             }}
           >
-            CHRISTMAS MMXXV
+            CHRISTMAS MMXXVI
           </div>
           <div
             style={{

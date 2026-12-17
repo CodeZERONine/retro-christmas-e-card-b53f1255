@@ -44,7 +44,7 @@ export function HeroPanel() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease: EASE, delay: 0.35 }}
       >
-        Christmas MMXXV
+        Christmas MMXXVI
       </motion.p>
 
       <h1 className="hero-title">
